@@ -10,24 +10,25 @@ on:
 permissions:
   contents: read
 
-nuget-audit:
-  name: NuGet Vulnerability Audit
-  runs-on: ubuntu-latest
+jobs:
+  nuget-audit:
+    name: NuGet Vulnerability Audit
+    runs-on: ubuntu-latest
 
-  steps:
-    - name: Checkout Repository
-      uses: actions/checkout@v4
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v4
-      with:
-        dotnet-version: '6.0.x'
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '6.0.x'
 
-    - name: Restore dependencies
-      run: dotnet restore MassTransitDDDTest.sln
+      - name: Restore dependencies
+        run: dotnet restore MassTransitDDDTest.sln
 
-    - name: Audit vulnerable dependencies
-      run: |
-          dotnet list MassTransitDDDTest.sln package \
-            --vulnerable \
-            --include-transitive
+      - name: Audit vulnerable dependencies
+        run: |
+            dotnet list MassTransitDDDTest.sln package \
+              --vulnerable \
+              --include-transitive
