@@ -1,0 +1,43 @@
+name: SAST - Semgrep
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  semgrep:
+    name: Static Code Analysis
+    runs-on: ubuntu-latest
+  
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Run Semgrep
+        run: |
+          mkdir -p docs/security/sast
+
+          docker run --rm \
+            -v "$PWD:/workspace" \
+            -w /workspace \
+            semgrep/semgrep \
+            semgrep scan \
+              --config p/default \
+              --json \
+              --output docs/security/sast/semgrep-results.json \
+              .
+
+      - name: Upload Semgrep Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: semgrep-security-Report
+          path: docs/security/sast/semgrep-results.json
+          if-no-files-found: warn
+          retention-days: 30

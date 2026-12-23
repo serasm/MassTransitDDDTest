@@ -1,0 +1,38 @@
+name: Security Baseline
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-audit:
+    name: Build and NuGet Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '6.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore MassTransitDDDTest.sln
+      
+      - name: Build solution
+        run: dotnet build MassTransitDDDTest.sln --no-restore
+
+      - name: Audit vulnerable dependencies
+        if: always()
+        run: |
+          dotnet list MassTransitDDDTest.sln package \
+            --vulnerable \
+            --include-transitive
