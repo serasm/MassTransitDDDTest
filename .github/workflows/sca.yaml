@@ -34,6 +34,8 @@ jobs:
             dotnet list MassTransitDDDTest.sln package \
               --vulnerable \
               --include-transitive \
+              --format json \
+              --output-version 1 \
               > docs/security/sca/sca-result.json \
           
       - name: Upload SCA Report
