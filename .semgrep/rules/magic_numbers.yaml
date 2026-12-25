@@ -1,0 +1,157 @@
+rules:
+  - id: magic-number-qt-comparison
+    languages: [csharp]
+    severity: WARNING
+    message: "There is magic number ($NUM) in expression."
+    patterns:
+      - pattern-either:
+        - pattern: $N > $NUM
+      - metavariable-regex:
+          metavariable: $NUM
+          regex: ^-?(?:\d+(?:_\d+)*(?:\.\d+(?:_\d+)*)?(?:[eE][+-]?\d+)?|0[xX][0-9a-fA-F_]+|0[bB][01_]+)(?:[fFdDmMlLuU]{1,2})?$
+      - pattern-not-inside:
+          pattern-either:
+            - pattern: const $TYPE $CONST = ...;
+            - pattern: $MOD const $TYPE $CONST = ...;
+            - pattern: static $TYPE $CONST = ...;
+            - pattern: $MOD static $TYPE $CONST = ...;
+            - pattern: static readonly $TYPE $CONST = ...;
+            - pattern: $MOD static readonly $TYPE $CONST = ...;
+
+  - id: magic-number-qe-comparison
+    languages: [csharp]
+    severity: WARNING
+    message: "There is magic number ($NUM) in expression."
+    patterns:
+      - pattern-either:
+        - pattern: $N >= $NUM
+      - metavariable-regex:
+          metavariable: $NUM
+          regex: ^-?(?:\d+(?:_\d+)*(?:\.\d+(?:_\d+)*)?(?:[eE][+-]?\d+)?|0[xX][0-9a-fA-F_]+|0[bB][01_]+)(?:[fFdDmMlLuU]{1,2})?$
+      - pattern-not-inside:
+          pattern-either:
+            - pattern: const $TYPE $CONST = ...;
+            - pattern: $MOD const $TYPE $CONST = ...;
+            - pattern: static $TYPE $CONST = ...;
+            - pattern: $MOD static $TYPE $CONST = ...;
+            - pattern: static readonly $TYPE $CONST = ...;
+            - pattern: $MOD static readonly $TYPE $CONST = ...;
+
+  - id: magic-number-lt-comparison
+    languages: [csharp]
+    severity: WARNING
+    message: "There is magic number ($NUM) in expression."
+    patterns:
+      - pattern-either:
+        - pattern: $N < $NUM
+      - metavariable-regex:
+          metavariable: $NUM
+          regex: ^-?(?:\d+(?:_\d+)*(?:\.\d+(?:_\d+)*)?(?:[eE][+-]?\d+)?|0[xX][0-9a-fA-F_]+|0[bB][01_]+)(?:[fFdDmMlLuU]{1,2})?$
+      - pattern-not-inside:
+          pattern-either:
+            - pattern: const $TYPE $CONST = ...;
+            - pattern: $MOD const $TYPE $CONST = ...;
+            - pattern: static $TYPE $CONST = ...;
+            - pattern: $MOD static $TYPE $CONST = ...;
+            - pattern: static readonly $TYPE $CONST = ...;
+            - pattern: $MOD static readonly $TYPE $CONST = ...;
+
+  - id: magic-number-le-comparison
+    languages: [csharp]
+    severity: WARNING
+    message: "There is magic number ($NUM) in expression."
+    patterns:
+      - pattern-either:
+        - pattern: $N <= $NUM
+      - metavariable-regex:
+          metavariable: $NUM
+          regex: ^-?(?:\d+(?:_\d+)*(?:\.\d+(?:_\d+)*)?(?:[eE][+-]?\d+)?|0[xX][0-9a-fA-F_]+|0[bB][01_]+)(?:[fFdDmMlLuU]{1,2})?$
+      - pattern-not-inside:
+          pattern-either:
+            - pattern: const $TYPE $CONST = ...;
+            - pattern: $MOD const $TYPE $CONST = ...;
+            - pattern: static $TYPE $CONST = ...;
+            - pattern: $MOD static $TYPE $CONST = ...;
+            - pattern: static readonly $TYPE $CONST = ...;
+            - pattern: $MOD static readonly $TYPE $CONST = ...;
+          
+  - id: magic-number-eq-comparison
+    languages: [csharp]
+    severity: WARNING
+    message: "There is magic number ($NUM) in expression."
+    patterns:
+      - pattern-either:
+        - pattern: $N == $NUM
+      - metavariable-regex:
+          metavariable: $NUM
+          regex: ^-?(?:\d+(?:_\d+)*(?:\.\d+(?:_\d+)*)?(?:[eE][+-]?\d+)?|0[xX][0-9a-fA-F_]+|0[bB][01_]+)(?:[fFdDmMlLuU]{1,2})?$
+      - pattern-not-inside:
+          pattern-either:
+            - pattern: const $TYPE $CONST = ...;
+            - pattern: $MOD const $TYPE $CONST = ...;
+            - pattern: static $TYPE $CONST = ...;
+            - pattern: $MOD static $TYPE $CONST = ...;
+            - pattern: static readonly $TYPE $CONST = ...;
+            - pattern: $MOD static readonly $TYPE $CONST = ...;
+          
+  - id: magic-number-ne-comparison
+    languages: [csharp]
+    severity: WARNING
+    message: "There is magic number ($NUM) in expression."
+    patterns:
+      - pattern-either:
+        - pattern: $N != $NUM
+      - metavariable-regex:
+          metavariable: $NUM
+          regex: ^-?(?:\d+(?:_\d+)*(?:\.\d+(?:_\d+)*)?(?:[eE][+-]?\d+)?|0[xX][0-9a-fA-F_]+|0[bB][01_]+)(?:[fFdDmMlLuU]{1,2})?$
+      - pattern-not-inside:
+          pattern-either:
+            - pattern: const $TYPE $CONST = ...;
+            - pattern: $MOD const $TYPE $CONST = ...;
+            - pattern: static $TYPE $CONST = ...;
+            - pattern: $MOD static $TYPE $CONST = ...;
+            - pattern: static readonly $TYPE $CONST = ...;
+            - pattern: $MOD static readonly $TYPE $CONST = ...;
+
+  - id: magic-number-assignment
+    languages: [csharp]
+    severity: WARNING
+    message: "There is magic number ($NUM) in expression."
+    patterns:
+      - pattern-either:
+        - pattern: $N = $NUM
+        - pattern: var $N = $NUM;
+        - pattern: $TYPE $N = $NUM;
+      - metavariable-regex:
+          metavariable: $NUM
+          regex: ^-?(?:\d+(?:_\d+)*(?:\.\d+(?:_\d+)*)?(?:[eE][+-]?\d+)?|0[xX][0-9a-fA-F_]+|0[bB][01_]+)(?:[fFdDmMlLuU]{1,2})?$
+      - pattern-not-inside:
+          pattern-either:
+            - pattern: const $TYPE $CONST = ...;
+            - pattern: $MOD const $TYPE $CONST = ...;
+            - pattern: static $TYPE $CONST = ...;
+            - pattern: $MOD static $TYPE $CONST = ...;
+            - pattern: static readonly $TYPE $CONST = ...;
+            - pattern: $MOD static readonly $TYPE $CONST = ...;
+
+  - id: default-params-magic-number-assignment
+    languages: [csharp]
+    severity: INFO
+    message: "There is magic number ($NUM) in expression."
+    patterns:
+      - pattern-either:
+          - pattern: $RET $METHOD($TYPE $PARAM = $NUM, ...) { ... }
+          - pattern: $RET $METHOD($TYPE $PARAM = -$NUM, ...) { ... }
+          - pattern: $RET $METHOD(..., $TYPE $PARAM = $NUM, ...) { ... }
+          - pattern: $RET $METHOD(..., $TYPE $PARAM = -$NUM, ...) { ... }
+          - pattern: $RET $METHOD(..., $TYPE $PARAM = $NUM) { ... }
+          - pattern: $RET $METHOD(..., $TYPE $PARAM = -$NUM) { ... }
+          - pattern: $RET $METHOD($TYPE $PARAM = $NUM, ...) => ...;
+          - pattern: $RET $METHOD($TYPE $PARAM = -$NUM, ...) => ...;
+          - pattern: $RET $METHOD(..., $TYPE $PARAM = $NUM, ...) => ...;
+          - pattern: $RET $METHOD(..., $TYPE $PARAM = -$NUM, ...) => ...;
+          - pattern: $RET $METHOD(..., $TYPE $PARAM = $NUM) => ...;
+          - pattern: $RET $METHOD(..., $TYPE $PARAM = -$NUM) => ...;
+      - metavariable-regex:
+          metavariable: $NUM
+          regex: ^-?(?:\d+(?:_\d+)*(?:\.\d+(?:_\d+)*)?(?:[eE][+-]?\d+)?|0[xX][0-9a-fA-F_]+|0[bB][01_]+)(?:[fFdDmMlLuU]{1,2})?$
