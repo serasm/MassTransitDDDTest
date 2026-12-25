@@ -1,0 +1,57 @@
+rules:
+  - id: magic-string-assignment
+    languages: [csharp]
+    severity: WARNING
+    message: "There is magic string ($STR) in expression."
+    patterns:
+      - pattern-either:
+        - pattern: $N == $STR
+        - pattern: $N != $STR
+        - pattern: $N = $STR
+        - pattern: var $N = $STR;
+        - pattern: $TYPE $N = $STR;
+      - metavariable-regex:
+          metavariable: $STR
+          regex: '^"[^"]+"'
+      - pattern-not-inside:
+          pattern-either:
+            - pattern: const $TYPE $CONST = ...;
+            - pattern: $MOD const $TYPE $CONST = ...;
+            - pattern: static $TYPE $CONST = ...;
+            - pattern: $MOD static $TYPE $CONST = ...;
+            - pattern: static readonly $TYPE $CONST = ...;
+            - pattern: $MOD static readonly $TYPE $CONST = ...;
+  
+  - id: default-params-magic-string-assignment
+    languages: [csharp]
+    severity: INFO
+    message: "There is magic string ($STR) in metod parameters"
+    patterns:
+      - pattern-either:
+          - pattern: $RET $METHOD($TYPE $PARAM = $STR, ...) { ... }
+          - pattern: $RET $METHOD(..., $TYPE $PARAM = $STR, ...) { ... }
+          - pattern: $RET $METHOD(..., $TYPE $PARAM = $STR) { ... }
+          - pattern: $RET $METHOD($TYPE $PARAM = $STR, ...) => ...;
+          - pattern: $RET $METHOD(..., $TYPE $PARAM = $STR, ...) => ...;
+          - pattern: $RET $METHOD(..., $TYPE $PARAM = $STR) => ...;
+      - metavariable-regex:
+          metavariable: $STR
+          regex: '^"[^"]+"'
+      - pattern-not-regex: '""'
+
+  - id: magic-string-comparison
+    languages: [csharp]
+    severity: INFO
+    message: "Magic string literal in Equals comparison: $STR"
+    patterns:
+      - pattern-either:
+          - pattern: $EXPR.Equals($STR)
+          - pattern: $EXPR.Equals($STR, ...)
+          - pattern: string.Equals($EXPR, $STR)
+          - pattern: string.Equals($EXPR, $STR, ...)
+          - pattern: String.Equals($EXPR, $STR)
+          - pattern: String.Equals($EXPR, $STR, ...)
+      - metavariable-regex:
+          metavariable: $STR
+          regex: '^"[^"]*"$'
+      - pattern-not-regex: '""'

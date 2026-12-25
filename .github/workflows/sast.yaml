@@ -29,6 +29,8 @@ jobs:
             semgrep/semgrep \
             semgrep scan \
               --config p/default \
+              --config .semgrep/rules/magic_numbers.yaml \
+              --config .semgrep/rules/magic_strings.yaml \
               --json \
               --output docs/security/sast/semgrep-results.json \
               .
