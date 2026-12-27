@@ -1,0 +1,4 @@
+title = "Base"
+
+[extend]
+useDefault = true
