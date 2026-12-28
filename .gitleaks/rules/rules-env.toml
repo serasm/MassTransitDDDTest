@@ -4,16 +4,15 @@ title = "Environment Variables Check for secrects"
 id = "dotnet-env-connection-strings"
 description = "Checks the appsettings.json for connection strings"
 path = '''(?i)\.env(?:\.[^/]+)?$'''
-regex = '''(?i)(?:"ConnectionStrings"\s*:\s*\{[^}]*?"[A-Za-z0-9_.-]+"\s*:\s*"[^"]{6,}"|ConnectionStrings(?::|__+)[A-Za-z0-9_.-]+\s*=[^\r\n"']{6,}|GetConnectionString\(\s*"[A-Za-z0-9_.-]+"\s*\))'''
+regex = '''(?i)ConnectionStrings(?::|__+)[A-Za-z0-9_.-]+\s*=\s*[^\r\n]+'''
 keywords = ["connectionstrings", "getconnectionstring"]
 
     [rules.allowlist]
     condition = "OR"
     regexes = [
         '''(?i)\b(?:placeholder|changeme|change-me|example|sample|dummy|fake|mock|test|todo|xxx|replace[-_ ]?me)\b''',
-        '''(?i)\b(?:localhost|127\.0\.0\.1|0\.0\.0\.0|db\.local|sql\.internal)\b''',
         '''(?:<[^>]+>|\{\{[^}]+\}\}|\$\{[^}]+\}|#\{[^}]+\}#)''',
-        '''(?i)(?:Password|Pwd)\s*=\s*(?:\*|x+|\?+|null|none|empty|secret)\b''',
+        '''(?i)(?:Password|Pwd)\s*=\s*(?:\*+|\?+|x+|null|none|empty|secret)(?:\s|;|"|$)''',
         '''(?i):\s*"use user secre[a-z]*"'''
     ]
     stopwords = [
