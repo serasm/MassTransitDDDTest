@@ -13,7 +13,8 @@ keywords = ["connectionstrings", "getconnectionstring"]
         '''(?i)\b(?:placeholder|changeme|change-me|example|sample|dummy|fake|mock|test|todo|xxx|replace[-_ ]?me)\b''',
         '''(?i)\b(?:localhost|127\.0\.0\.1|0\.0\.0\.0|db\.local|sql\.internal)\b''',
         '''(?:<[^>]+>|\{\{[^}]+\}\}|\$\{[^}]+\}|#\{[^}]+\}#)''',
-        '''(?i)(?:Password|Pwd)\s*=\s*(?:\*|x+|\?+|null|none|empty|secret)\b'''
+        '''(?i)(?:Password|Pwd)\s*=\s*(?:\*|x+|\?+|null|none|empty|secret)\b''',
+        '''(?i):\s*"use user secre[a-z]*"'''
     ]
     stopwords = [
         "placeholder",
